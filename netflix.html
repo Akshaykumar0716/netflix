@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix - Watch TV Shows Online, Watch Movies Online</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="netflix-page">
+  <!-- Protected: redirect to login if not authenticated -->
+  <script>
+    if (!localStorage.getItem('netflix_user')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <header class="netflix-header">
+    <a href="netflix.html" class="netflix-logo">
+      <svg viewBox="0 0 111 30" class="logo-svg">
+        <path d="M105.062 14.28L111 30c-1.75-.25-3.499-.563-5.28-.845L99.5 14.28h5.562zm-16.75 8.345l2.563 7.03c-2.625-.313-5.25-.72-7.78-1.158l-2.5-6.938 7.717 1.066zM90.47 0H77.313v14.28h8.406V30h5.563V14.28h8.405V0zm-17.125 0H60.25v14.28h5.563V0zm-22.125 0H38.125v14.28h5.562V0zm-17.031 0H21.094v14.28h5.562V0zM5.937 0H0v30h5.938V14.28H12.5V0H5.937z" fill="#E50914"/>
+      </svg>
+    </a>
+    <nav class="header-nav">
+      <a href="#" class="nav-link active">Home</a>
+      <a href="#" class="nav-link">TV Shows</a>
+      <a href="#" class="nav-link">Movies</a>
+      <a href="#" class="nav-link">New & Popular</a>
+      <a href="#" class="nav-link">My List</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-search" aria-label="Search">&#128269;</button>
+      <div class="profile-dropdown">
+        <button class="btn-profile" aria-label="Account">&#128100;</button>
+        <div class="dropdown-menu">
+          <a href="#" id="userEmail" class="dropdown-item">Account</a>
+          <a href="#" class="dropdown-item" id="btnLogout">Sign out of Netflix</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="netflix-main">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Stranger Things</h1>
+        <p class="hero-desc">When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl.</p>
+        <div class="hero-buttons">
+          <button class="btn-play">▶ Play</button>
+          <button class="btn-info">ℹ More Info</button>
+        </div>
+      </div>
+      <div class="hero-fade"></div>
+    </section>
+
+    <section class="movie-rows">
+      <div class="row">
+        <h2 class="row-title">Trending Now</h2>
+        <div class="row-slider">
+          <div class="movie-card" data-title="Squid Game"><div class="card-poster" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%);">Squid Game</div></div>
+          <div class="movie-card" data-title="The Witcher"><div class="card-poster" style="background: linear-gradient(135deg, #2d1f1f 0%, #3d2c2c 50%);">The Witcher</div></div>
+          <div class="movie-card" data-title="Wednesday"><div class="card-poster" style="background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 50%);">Wednesday</div></div>
+          <div class="movie-card" data-title="Arcane"><div class="card-poster" style="background: linear-gradient(135deg, #2a1f2e 0%, #3d2a45 50%);">Arcane</div></div>
+          <div class="movie-card" data-title="Bridgerton"><div class="card-poster" style="background: linear-gradient(135deg, #2e1f2a 0%, #452a3d 50%);">Bridgerton</div></div>
+          <div class="movie-card" data-title="Ozark"><div class="card-poster" style="background: linear-gradient(135deg, #1f2a2e 0%, #2a3d45 50%);">Ozark</div></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <h2 class="row-title">Popular on Netflix</h2>
+        <div class="row-slider">
+          <div class="movie-card" data-title="Money Heist"><div class="card-poster" style="background: linear-gradient(135deg, #2e2a1f 0%, #3d382a 50%);">Money Heist</div></div>
+          <div class="movie-card" data-title="Dark"><div class="card-poster" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%);">Dark</div></div>
+          <div class="movie-card" data-title="The Crown"><div class="card-poster" style="background: linear-gradient(135deg, #2a2e1f 0%, #3d452a 50%);">The Crown</div></div>
+          <div class="movie-card" data-title="Peaky Blinders"><div class="card-poster" style="background: linear-gradient(135deg, #1f1f2e 0%, #2a2a3d 50%);">Peaky Blinders</div></div>
+          <div class="movie-card" data-title="Queen's Gambit"><div class="card-poster" style="background: linear-gradient(135deg, #2e1f1f 0%, #3d2a2a 50%);">Queen's Gambit</div></div>
+          <div class="movie-card" data-title="Lupin"><div class="card-poster" style="background: linear-gradient(135deg, #1f2e2a 0%, #2a3d38 50%);">Lupin</div></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <h2 class="row-title">Top Picks for You</h2>
+        <div class="row-slider">
+          <div class="movie-card" data-title="Breaking Bad"><div class="card-poster" style="background: linear-gradient(135deg, #2a2e1f 0%, #3d452a 50%);">Breaking Bad</div></div>
+          <div class="movie-card" data-title="Narcos"><div class="card-poster" style="background: linear-gradient(135deg, #2e1f2a 0%, #452a3d 50%);">Narcos</div></div>
+          <div class="movie-card" data-title="Black Mirror"><div class="card-poster" style="background: linear-gradient(135deg, #1a1a2e 0%, #252540 50%);">Black Mirror</div></div>
+          <div class="movie-card" data-title="Mindhunter"><div class="card-poster" style="background: linear-gradient(135deg, #2a1f1f 0%, #3d2a2a 50%);">Mindhunter</div></div>
+          <div class="movie-card" data-title="Russian Doll"><div class="card-poster" style="background: linear-gradient(135deg, #2e1f2e 0%, #3d2a3d 50%);">Russian Doll</div></div>
+          <div class="movie-card" data-title="The Last Kingdom"><div class="card-poster" style="background: linear-gradient(135deg, #1f2a2e 0%, #2a3d45 50%);">The Last Kingdom</div></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <h2 class="row-title">Binge-Worthy</h2>
+        <div class="row-slider">
+          <div class="movie-card" data-title="The Sandman"><div class="card-poster" style="background: linear-gradient(135deg, #1f1f1f 0%, #2d2d2d 50%);">The Sandman</div></div>
+          <div class="movie-card" data-title="Locke & Key"><div class="card-poster" style="background: linear-gradient(135deg, #2a1f2a 0%, #3d2a3d 50%);">Locke & Key</div></div>
+          <div class="movie-card" data-title="The Umbrella Academy"><div class="card-poster" style="background: linear-gradient(135deg, #2e2a1f 0%, #3d382a 50%);">Umbrella Academy</div></div>
+          <div class="movie-card" data-title="Cobra Kai"><div class="card-poster" style="background: linear-gradient(135deg, #2a2e1f 0%, #3d452a 50%);">Cobra Kai</div></div>
+          <div class="movie-card" data-title="You"><div class="card-poster" style="background: linear-gradient(135deg, #1f2e2a 0%, #2a3d38 50%);">You</div></div>
+          <div class="movie-card" data-title="The Midnight Club"><div class="card-poster" style="background: linear-gradient(135deg, #1a1a2e 0%, #252540 50%);">Midnight Club</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    const user = auth.getUser();
+    if (user?.email) {
+      const el = document.getElementById('userEmail');
+      if (el) el.textContent = user.email;
+    }
+
+    document.getElementById('btnLogout').addEventListener('click', function(e) {
+      e.preventDefault();
+      auth.logout();
+      window.location.href = 'index.html';
+    });
+
+    window.addEventListener('scroll', function() {
+      document.querySelector('.netflix-header').classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>

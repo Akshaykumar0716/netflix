@@ -1,0 +1,461 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --netflix-red: #E50914;
+  --netflix-red-dark: #B20710;
+  --netflix-black: #141414;
+  --netflix-dark: #181818;
+  --netflix-gray: #808080;
+  --netflix-white: #FFFFFF;
+}
+
+body {
+  font-family: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: var(--netflix-black);
+  color: var(--netflix-white);
+  line-height: 1.4;
+  overflow-x: hidden;
+}
+
+/* ============ LOGIN PAGE ============ */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://assets.nflxext.com/ffe/siteui/vlv3/c0a32732-b033-43a3-9972-93415c615055/eb0f5747-992e-4a90-8f4b-42ff1076e4be/IN-en-20220822-popsignuptwoweeks-perspective_alpha_website_large.jpg') center/cover no-repeat;
+  z-index: -1;
+}
+
+.login-backdrop::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.login-header {
+  width: 100%;
+  padding: 20px 3%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+}
+
+.netflix-logo {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.logo-svg {
+  width: 148px;
+  height: 40px;
+  fill: var(--netflix-red);
+}
+
+.login-card {
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 4px;
+  padding: 60px 68px 40px;
+  margin-top: 90px;
+  max-width: 450px;
+  width: 90%;
+}
+
+.login-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.login-form .form-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+  width: 100%;
+  height: 50px;
+  padding: 16px 20px 0;
+  background: #333;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 16px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.login-form input:focus {
+  outline: none;
+  border-color: #fff;
+  background: #454545;
+}
+
+.login-form input::placeholder {
+  color: transparent;
+}
+
+.login-form input:focus ~ label,
+.login-form input:not(:placeholder-shown) ~ label,
+.login-form input:valid ~ label {
+  top: 7px;
+  font-size: 11px;
+}
+
+.login-form label {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  color: #8c8c8c;
+  font-size: 16px;
+  pointer-events: none;
+  transition: all 0.2s;
+}
+
+.btn-signin {
+  width: 100%;
+  height: 50px;
+  margin-top: 24px;
+  background: var(--netflix-red);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-signin:hover {
+  background: var(--netflix-red-dark);
+}
+
+.login-error {
+  color: #e87c03;
+  font-size: 13px;
+  margin-top: 16px;
+  display: none;
+}
+
+.form-help {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.checkbox-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #b3b3b3;
+  cursor: pointer;
+}
+
+.checkbox-wrap input {
+  width: 16px;
+  height: 16px;
+  accent-color: #b3b3b3;
+}
+
+.form-help a {
+  color: #b3b3b3;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.form-help a:hover {
+  text-decoration: underline;
+}
+
+.login-signup {
+  margin-top: 16px;
+  font-size: 16px;
+  color: #737373;
+}
+
+.login-signup a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.login-signup a:hover {
+  text-decoration: underline;
+}
+
+.login-footer {
+  margin-top: auto;
+  padding: 20px;
+  color: #737373;
+  font-size: 13px;
+}
+
+/* ============ NETFLIX LANDING PAGE ============ */
+.netflix-page {
+  background: var(--netflix-black);
+  min-height: 100vh;
+}
+
+.netflix-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 4%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+  transition: background 0.3s;
+}
+
+.netflix-header.scrolled {
+  background: var(--netflix-black);
+}
+
+.header-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-link {
+  color: #e5e5e5;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #fff;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-search,
+.btn-profile {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.profile-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid #333;
+  border-radius: 4px;
+  min-width: 200px;
+  padding: 8px 0;
+}
+
+.profile-dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-item {
+  display: block;
+  padding: 10px 16px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.dropdown-item:hover {
+  background: #333;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 75vh;
+  min-height: 400px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 4% 8%;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.8) 100%),
+    url('https://image.tmdb.org/t/p/original/49WJfeN0moxb9IPfGn8AIqMGskD.jpg') center/cover no-repeat;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.hero-desc {
+  font-size: 16px;
+  color: #e5e5e5;
+  margin-bottom: 24px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+  line-height: 1.5;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-play,
+.btn-info {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+
+.btn-play {
+  background: #fff;
+  color: #000;
+}
+
+.btn-info {
+  background: rgba(109, 109, 110, 0.7);
+  color: #fff;
+}
+
+.btn-play:hover,
+.btn-info:hover {
+  opacity: 0.9;
+}
+
+.hero-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(to top, var(--netflix-black), transparent);
+  z-index: 1;
+}
+
+/* Movie Rows */
+.movie-rows {
+  padding: 0 4% 60px;
+  margin-top: -80px;
+  position: relative;
+  z-index: 2;
+}
+
+.row {
+  margin-bottom: 40px;
+}
+
+.row-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-left: 0;
+}
+
+.row-slider {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.row-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.movie-card {
+  flex: 0 0 200px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.movie-card:hover {
+  transform: scale(1.08);
+  z-index: 10;
+}
+
+.card-poster {
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  text-align: center;
+  padding: 12px;
+  border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login-card {
+    padding: 40px 24px;
+    margin-top: 80px;
+  }
+
+  .header-nav {
+    display: none;
+  }
+
+  .movie-card {
+    flex: 0 0 140px;
+  }
+}

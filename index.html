@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix - Sign In</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+  <div class="login-backdrop"></div>
+  <div class="login-header">
+    <a href="index.html" class="netflix-logo">
+      <svg viewBox="0 0 111 30" class="logo-svg">
+        <path d="M105.062 14.28L111 30c-1.75-.25-3.499-.563-5.28-.845L99.5 14.28h5.562zm-16.75 8.345l2.563 7.03c-2.625-.313-5.25-.72-7.78-1.158l-2.5-6.938 7.717 1.066zM90.47 0H77.313v14.28h8.406V30h5.563V14.28h8.405V0zm-17.125 0H60.25v14.28h5.563V0zm-22.125 0H38.125v14.28h5.562V0zm-17.031 0H21.094v14.28h5.562V0zM5.937 0H0v30h5.938V14.28H12.5V0H5.937z" fill="#E50914"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="login-card">
+    <h1 class="login-title">Sign In</h1>
+    <form id="loginForm" class="login-form">
+      <div class="form-group">
+        <input type="email" id="email" name="email" required autocomplete="email" placeholder=" ">
+        <label for="email">Email or phone number</label>
+      </div>
+      <div class="form-group">
+        <input type="password" id="password" name="password" required autocomplete="current-password" placeholder=" ">
+        <label for="password">Password</label>
+      </div>
+      <button type="submit" class="btn-signin">Sign In</button>
+      <p id="loginError" class="login-error"></p>
+      <div class="form-help">
+        <label class="checkbox-wrap">
+          <input type="checkbox" checked>
+          <span class="checkmark"></span>
+          Remember me
+        </label>
+        <a href="#">Need help?</a>
+      </div>
+    </form>
+    <p class="login-signup">
+      New to Netflix? <a href="#">Sign up now</a>.
+    </p>
+  </div>
+
+  <footer class="login-footer">
+    <p>Questions? Call 1-844-505-2993</p>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (auth.isLoggedIn()) {
+      window.location.href = 'netflix.html';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const errorEl = document.getElementById('loginError');
+
+      if (!email || !password) {
+        errorEl.textContent = 'Please enter both email and password.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorEl.textContent = 'Please enter a valid email address.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      auth.login(email, password);
+      errorEl.style.display = 'none';
+      window.location.href = 'netflix.html';
+    });
+  </script>
+</body>
+</html>
